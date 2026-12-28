@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="washi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F1E7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0A0D14" media="(prefers-color-scheme: dark)" />
+  <!-- SEO / Open Graph -->
+  <title id="page-title">Rupak Garude | Portfolio — Tokyo Bound</title>
+  <meta name="description"
+    content="Bilingual Indo-Japanese portfolio of Rupak Garude, 1st-year engineering student in India aspiring to pursue Computer Science, Robotics & autonomous drones in Japan." />
+  <meta name="author" content="Rupak Garude" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://rupakgarude.github.io/" />
+
+  <link rel="alternate" hreflang="ja" href="index.html" />
+  <link rel="alternate" hreflang="en" href="index.html?lang=en" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rupakgarude.github.io/" />
+  <meta property="og:title" content="Rupak Garude | Portfolio — Indo-Japan Tech Bridge" />
+  <meta property="og:description"
+    content="Bilingual Japan-themed portfolio of Rupak Garude, 1st-year engineering student aiming for robotics, autonomous drones & CS graduate study in Japan." />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Pre-paint theme & lang sync to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("portfolio-theme");
+        if (t === "tokyo" || t === "washi") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+        var p = new URLSearchParams(window.location.search).get("lang");
+        var l = (p === "en" || p === "ja") ? p : (localStorage.getItem("portfolio-lang") || "ja");
+        if (l === "en" || l === "ja") {
+          document.documentElement.setAttribute("lang", l);
+        }
+      } catch (e) { }
+    })();
+  </script>
+
+  <!-- Fonts: Space Grotesk + Noto Serif JP + Zen Kaku Gothic New + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Serif+JP:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="is-loading">
+
+  <!-- Anime Shoji-Door Episode Loading Screen -->
+  <div class="page-entrance" id="page-entrance" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div class="shoji-panel shoji-left" aria-hidden="true"></div>
+    <div class="shoji-panel shoji-right" aria-hidden="true"></div>
+    <div class="entrance-sakura" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="entrance-core">
+      <div class="entrance-ep-bar">
+        <span class="entrance-dot"></span>
+        <span>EP. 01 // TOKYO BOUND</span>
+        <span class="entrance-jp-tag">読み込み中</span>
+      </div>
+
+      <div class="entrance-emblem">
+        <!-- Fusion Kamon + Chakra + Torii Crest -->
+        <svg class="entrance-crest" viewBox="0 0 180 180" aria-hidden="true">
+          <circle cx="90" cy="90" r="82" class="ec-ring-outer" />
+          <circle cx="90" cy="90" r="64" class="ec-ring-mid" />
+          <!-- Subtle 12-spoke chakra / kamon rays -->
+          <g class="ec-spokes" stroke-width="1.2">
+            <line x1="90" y1="26" x2="90" y2="154" />
+            <line x1="26" y1="90" x2="154" y2="90" />
+            <line x1="45" y1="45" x2="135" y2="135" />
+            <line x1="135" y1="45" x2="45" y2="135" />
+          </g>
+          <circle cx="90" cy="90" r="46" class="ec-sun" />
+          <!-- Minimalist Torii silhouette -->
+          <path d="M52,68 Q90,56 128,68 L124,75 Q90,65 56,75 Z" class="ec-torii" />
+          <rect x="61" y="81" width="58" height="4.5" rx="1" class="ec-torii" />
+          <rect x="69" y="72" width="5.5" height="48" class="ec-torii" />
+          <rect x="105.5" y="72" width="5.5" height="48" class="ec-torii" />
+        </svg>
+
+        <div class="entrance-hanko" aria-hidden="true">
+          <span class="eh-en">RG</span>
+          <span class="eh-jp">印</span>
+        </div>
+      </div>
+
+      <p class="entrance-title">
+        <span class="et-jp">ルプク・ガルード</span>
+        <span class="et-en">RUPAK GARUDE // 夢の架け橋</span>
+      </p>
+
+      <div class="entrance-rail">
+        <span class="rail-code">🇮🇳 IND</span>
+        <div class="rail-loader">
+          <div class="rail-loader-fill" id="entrance-fill">
+            <span class="rail-loader-train" aria-hidden="true">🚄</span>
+          </div>
+        </div>
+        <span class="rail-code">TYO 🇯🇵</span>
+      </div>
+
+      <div class="entrance-meta">
+        <span id="entrance-status">SYNCING NEURAL HUD...</span>
+        <span id="entrance-percent">0%</span>
+      </div>
+
+      <button type="button" class="entrance-skip" id="entrance-skip">SKIP ▸</button>
+    </div>
+  </div>
+
+  <!-- Skip link for keyboard navigation -->
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- GPU-Composited Shinkansen Top Scroll Progress Track -->
+  <div class="scroll-track" aria-hidden="true">
+    <div class="scroll-progress" id="scroll-progress"></div>
+    <span class="scroll-train" id="scroll-train">🚄</span>
+  </div>
+
+  <!-- Ambient Sakura Canvas (lightweight, HiDPI, GPU-friendly) -->
+  <canvas id="sakura-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Magnetic Cursor (Desktop only, respects reduced motion) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Floating Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Floating Glass Navbar -->
+  <header class="navbar-wrap">
+    <nav class="navbar" aria-label="Primary navigation">
+      <div class="navbar-inner">
+        <a class="logo haptic-target" href="#home" aria-label="Rupak Garude Home">
+          <span class="hanko-seal" id="nav-hanko" title="Rupak Garude Seal">印</span>
+          <span class="logo-text">
+            <span class="logo-en">RUPAK</span>
+            <span class="logo-jp">ルプク</span>
+          </span>
+        </a>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about" class="haptic-target" data-i18n="nav.about">About</a></li>
+          <li><a href="#journey" class="haptic-target" data-i18n="nav.journey">Journey</a></li>
+          <li><a href="#education" class="haptic-target" data-i18n="nav.education">Education</a></li>
+          <li><a href="#projects" class="haptic-target" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#opportunities" class="haptic-target" data-i18n="nav.opportunities">Quests</a></li>
+          <li><a href="#goals" class="haptic-target" data-i18n="nav.goals">Goals</a></li>
+          <li><a href="#contact" class="haptic-target" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-controls">
+          <button id="sfx-toggle" class="icon-pill haptic-target" aria-label="Toggle tactile sound effects"
+            title="Tactile Sound FX">
+            <span class="sfx-icon" aria-hidden="true">🔊</span>
+          </button>
+          <button id="theme-toggle" class="icon-pill haptic-target" aria-label="Switch Washi Day / Tokyo Night theme"
+            title="Day / Night Theme">
+            <span class="theme-icon" id="theme-icon" aria-hidden="true">🌙</span>
+          </button>
+          <button id="lang-toggle" class="nav-lang haptic-target" aria-label="Switch language">日本語</button>
+          <button class="menu-btn haptic-target" id="menu-btn" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="content">
+
+    <!-- 1. HERO: Anime Episode 01 Split Layout -->
+    <section class="hero" id="home">
+      <!-- Layered Indo-Japanese Atmospheric Backdrop -->
+      <div class="hero-atmosphere" aria-hidden="true">
+        <div class="hinomaru-sun" data-parallax="0.12"></div>
+        <div class="mandala-aura" data-parallax="-0.06">
+          <svg viewBox="0 0 400 400">
+            <circle cx="200" cy="200" r="185" fill="none" stroke="currentColor" stroke-width="1"
+              stroke-dasharray="8 8" />
+            <circle cx="200" cy="200" r="145" fill="none" stroke="currentColor" stroke-width="0.9" />
+            <circle cx="200" cy="200" r="105" fill="none" stroke="currentColor" stroke-width="0.8"
+              stroke-dasharray="4 6" />
+            <g stroke="currentColor" stroke-width="0.7" opacity="0.7">
+              <line x1="200" y1="15" x2="200" y2="385" />
+              <line x1="15" y1="200" x2="385" y2="200" />
+              <line x1="69" y1="69" x2="331" y2="331" />
+              <line x1="331" y1="69" x2="69" y2="331" />
+            </g>
+          </svg>
+        </div>
+        <div class="seigaiha-layer" data-parallax="0.05"></div>
+        <div class="kanji-watermark" data-parallax="-0.14">日印夢</div>
+        <!-- Minimalist Mt. Fuji & Distant Torii Silhouette -->
+        <svg class="fuji-svg" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" data-parallax="0.07">
+          <path class="fuji-mountain"
+            d="M0,320 L380,320 L620,115 L690,115 L720,98 L750,115 L820,115 L1060,320 L1440,320 Z" />
+          <path class="fuji-snow"
+            d="M620,115 L690,115 L720,98 L750,115 L820,115 L858,148 L800,142 L760,158 L720,138 L680,158 L640,142 L582,148 Z" />
+          <!-- Distant Torii gate on the ridge -->
+          <g class="fuji-torii" transform="translate(1120, 232)">
+            <path d="M-4,8 Q34,-2 72,8 L69,14 Q34,5 -1,14 Z" />
+            <rect x="4" y="21" width="60" height="4" rx="1" />
+            <rect x="13" y="12" width="5" height="76" />
+            <rect x="50" y="12" width="5" height="76" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="container hero-grid">
+        <!-- Left Column: Repositioned Identity & Copy -->
+        <div class="hero-main">
+          <div class="hero-top-meta reveal-hero">
+            <span class="ep-badge">
+              <span class="pulse-dot"></span>
+              <span data-i18n="hero.epBadge">EP. 01 // TOKYO BOUND</span>
+            </span>
+            <span class="status-pill" data-i18n="hero.availability">Open to Research &amp; Collabs</span>
+          </div>
+
+          <div class="hero-title-wrap reveal-hero">
+            <span class="vertical-jp" aria-hidden="true" data-i18n="hero.verticalTag">夢は東京でロボット開発</span>
+            <div class="hero-heading-group">
+              <p class="hero-eyebrow" data-i18n="hero.eyebrow">PLAYER 01 // 1ST-YEAR ENGINEERING STUDENT</p>
+              <h1 class="hero-name">
+                <span data-i18n="hero.name">Rupak Garude</span>
+                <button class="hanko-btn haptic-target" id="hero-hanko" aria-label="Stamp Hanko Seal for respect"
+                  title="Tap to stamp hanko! (5x secret!)">
+                  <span>RG</span>
+                  <small class="hanko-sub">印</small>
+                </button>
+              </h1>
+            </div>
+          </div>
+
+          <p class="hero-tagline reveal-hero" data-i18n="hero.tagline">
+            Forging autonomous drone technology at 2 AM in India — so I can safeguard Tokyo's skies by 2030, and build
+            bridges between India and Japan.
+          </p>
+
+          <p class="hero-goal reveal-hero" data-i18n="hero.goal">
+            Aspiring Master's candidate in Computer Science &amp; Robotics in Japan — combining monozukuri discipline
+            with relentless curiosity to build autonomous drones that serve both India and Japan.
+          </p>
+
+          <div class="hero-actions reveal-hero">
+            <a href="#journey" class="btn btn-primary haptic-target">
+              <span data-i18n="hero.btnJourney">Explore My Arc</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#contact" class="btn btn-vermilion haptic-target" data-i18n="hero.btnContact">Summon Me</a>
+            <a href="#omikuji" class="btn btn-ghost haptic-target" data-i18n="hero.btnFortune">🎋 Draw Fortune</a>
+          </div>
+
+          <!-- Live Ticker Pill -->
+          <div class="hero-ticker reveal-hero">
+            <span class="ticker-label" data-i18n="hero.nowLabel">NOW PLAYING:</span>
+            <span class="ticker-value" id="rotating-status" data-i18n="hero.nowStatus">Grinding JLPT N3 Kanji • Building
+              Robotics Prototypes</span>
+          </div>
+
+          <!-- India-Japan Bridge Badge -->
+          <div class="hero-bridge-row reveal-hero">
+            <span class="bridge-badge">
+              <span class="bridge-flags" aria-hidden="true">🇮🇳 ⇄ 🇯🇵</span>
+              <span data-i18n="hero.bridgeLabel">Indo-Japan Tech Bridge</span>
+            </span>
+            <span class="route-chip" data-i18n="hero.routeLabel">MUM / IND ➔ TYO / JPN</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Anime Character Stat Card / Mecha HUD -->
+        <aside class="hero-hud reveal-hero" aria-label="Engineer character stat card">
+          <div class="hud-card tilt-card" id="hud-card">
+            <div class="hud-header">
+              <span class="hud-id">UNIT // RG-01</span>
+              <span class="hud-class" data-i18n="hud.classLabel">LV.01 ENGINEER</span>
+            </div>
+
+            <div class="hud-visual">
+              <!-- Stylized Anime Torii + Chakra Core SVG -->
+              <svg class="hud-emblem" viewBox="0 0 180 120" aria-hidden="true">
+                <circle cx="90" cy="60" r="48" class="hud-circle-outer" />
+                <circle cx="90" cy="60" r="35" class="hud-circle-inner" />
+                <path d="M52,42 Q90,34 128,42 L124,48 Q90,41 56,48 Z" class="hud-torii-top" />
+                <rect x="62" y="54" width="56" height="4" rx="1" class="hud-torii-bar" />
+                <rect x="70" y="46" width="5" height="44" class="hud-torii-pillar" />
+                <rect x="105" y="46" width="5" height="44" class="hud-torii-pillar" />
+                <text x="90" y="76" text-anchor="middle" class="hud-kanji">技</text>
+              </svg>
+              <div class="hud-badges">
+                <span class="hud-chip">EJU 400</span>
+                <span class="hud-chip">JLPT N4 ✓</span>
+                <span class="hud-chip accent">KOSEN R1 ✓</span>
+              </div>
+            </div>
+
+            <div class="hud-stats">
+              <div class="stat-row">
+                <div class="stat-meta">
+                  <span data-i18n="hud.stat1Label">Engineering Grit</span>
+                  <span class="stat-val">92%</span>
+                </div>
+                <div class="stat-bar"><span style="--w: 92%"></span></div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-meta">
+                  <span data-i18n="hud.stat2Label">Japanese Sync (N4→N1)</span>
+                  <span class="stat-val">30%</span>
+                </div>
+                <div class="stat-bar"><span style="--w: 30%"></span></div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-meta">
+                  <span data-i18n="hud.stat3Label">Sleep Schedule Integrity</span>
+                  <span class="stat-val">19%</span>
+                </div>
+                <div class="stat-bar warn"><span style="--w: 19%"></span></div>
+              </div>
+            </div>
+
+            <div class="hud-footer">
+              <div class="hud-lore">
+                <span class="lore-key" data-i18n="hud.fuelKey">ENERGY SOURCE:</span>
+                <span class="lore-val" data-i18n="hud.fuelVal">Matcha, Ramen &amp; Segfaults</span>
+              </div>
+              <span class="hud-coords" data-i18n="hud.coords">IND ⇄ TYO</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Kinetic Shinkansen Marquee Strip -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span>✦ AUTONOMOUS DRONES &amp; AI</span>
+        <span>✦ 🇮🇳 IND ⇄ TYO 🇯🇵</span>
+        <span>✦ 日本語 N4 → N1</span>
+        <span>✦ EJU 2025: 400 PTS</span>
+        <span>✦ KOSEN ROUND 1 QUALIFIER</span>
+        <span>✦ ものづくり × JUGAAD</span>
+        <span>✦ AUTONOMOUS DRONES &amp; AI</span>
+        <span>✦ 🇮🇳 IND ⇄ TYO 🇯🇵</span>
+        <span>✦ 日本語 N4 → N1</span>
+        <span>✦ EJU 2025: 400 PTS</span>
+        <span>✦ KOSEN ROUND 1 QUALIFIER</span>
+        <span>✦ ものづくり × JUGAAD</span>
+      </div>
+    </div>
+
+    <!-- 2. ABOUT: Asymmetric Bento Grid + Tone Switcher -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-header">
+            <span class="section-marker" data-i18n="about.marker">01 // 自己紹介</span>
+            <h2 class="section-title" data-i18n="about.heading">About Me &amp; The Japan Arc</h2>
+          </div>
+
+          <!-- Gen-Z / Recruiter Tone Switcher -->
+          <div class="tone-switch" role="group" aria-label="Bio tone mode">
+            <button type="button" class="tone-btn active haptic-target" data-tone="genz" data-i18n="about.toneGenz">⚡
+              Gen-Z Mode</button>
+            <button type="button" class="tone-btn haptic-target" data-tone="pro" data-i18n="about.tonePro">💼 Recruiter
+              Mode</button>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1: Origin -->
+          <article class="bento-card bento-wide manga-panel reveal">
+            <div class="card-tag" data-i18n="about.cards.originTag">ORIGIN // INDIA</div>
+            <h3 data-i18n="about.cards.originTitle">1st-Year Engineering Student</h3>
+            <p class="tone-copy" data-i18n="about.intro">
+              I'm Rupak Garude — a 1st-year engineering student in India who willingly chose to fight compiler errors,
+              differential equations, and Kanji stroke orders at the same time. Yes, I touch grass occasionally.
+            </p>
+          </article>
+
+          <!-- Card 2: Quick Specs -->
+          <article class="bento-card bento-accent manga-panel reveal">
+            <div class="card-tag" data-i18n="about.cards.specsTag">QUICK LORE</div>
+            <ul class="lore-list">
+              <li><span class="lore-bullet">▸</span> <span data-i18n="about.specs[0]">Base: India ➔ Destination:
+                  Japan</span></li>
+              <li><span class="lore-bullet">▸</span> <span data-i18n="about.specs[1]">Focus: CS, Robotics &amp;
+                  Autonomous Drone Systems</span></li>
+              <li><span class="lore-bullet">▸</span> <span data-i18n="about.specs[2]">JLPT N4 Cleared • Target N1 by
+                  2030</span></li>
+              <li><span class="lore-bullet">▸</span> <span data-i18n="about.specs[3]">Bridge Builder: Connecting India's
+                  talent with Japan's robotics frontier</span></li>
+              <li><span class="lore-bullet">▸</span> <span data-i18n="about.specs[4]">Superpower: Turning 1 bug into 3
+                  smaller bugs</span></li>
+            </ul>
+          </article>
+
+          <!-- Card 3: Why Japan -->
+          <article class="bento-card manga-panel reveal">
+            <div class="card-tag" data-i18n="about.cards.japanTag">WHY JAPAN // なぜ日本</div>
+            <h3 data-i18n="about.cards.japanTitle">Precision &amp; Craft</h3>
+            <p class="tone-copy" data-i18n="about.whyJapan">
+              Drawn to Japan's culture of monozukuri (craftsmanship), robotics research, and trains that apologize for
+              being 20 seconds late. I want to learn from leading Japanese labs — and yes, konbini egg sandos are part
+              of the thesis.
+            </p>
+          </article>
+
+          <!-- Card 4: Kosen Plot Twist -->
+          <article class="bento-card bento-wide manga-panel reveal">
+            <div class="card-tag vermilion" data-i18n="about.cards.arcTag">PLOT TWIST // TRAINING ARC</div>
+            <h3 data-i18n="about.cards.arcTitle">The Kosen Selection Arc</h3>
+            <p class="tone-copy" data-i18n="about.scholarshipNote">
+              Cleared Round 1 selection for the Kosen scholarship; Round 2 written exam humbled me like a Season 1 anime
+              villain. Did I quit? Nah — unlocked the Shonen Training Arc instead. Currently stacking EJU prep, JLPT
+              levels, and internship quests.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. JAPANESE LEARNING JOURNEY: Suica Card + Shinkansen Timeline -->
+    <section class="section section-alt" id="journey">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-header">
+            <span class="section-marker" data-i18n="journey.marker">02 // 日本語学習の道のり</span>
+            <h2 class="section-title" data-i18n="journey.heading">Japanese Learning Journey</h2>
+          </div>
+
+          <!-- Suica / IC Smart Card EJU Badge -->
+          <button type="button" class="ic-card tilt-card haptic-target" id="eju-card"
+            title="Tap to scan EJU Suica pass">
+            <div class="ic-top">
+              <span class="ic-brand">SUICA // EJU PASS</span>
+              <span class="ic-chip" aria-hidden="true"></span>
+            </div>
+            <div class="ic-main">
+              <span class="ic-score" data-i18n="journey.ejuLabel">EJU 2025</span>
+              <span class="ic-detail" data-i18n="journey.ejuScore">400 Points • Science / Math Track</span>
+            </div>
+            <div class="ic-foot">
+              <span>IND ➔ TYO</span>
+              <span class="ic-penguin">🐧 VALID</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Shinkansen Route Timeline -->
+        <div class="shinkansen-timeline" id="shinkansen-timeline" aria-label="Japanese learning timeline">
+          <div class="rail-track" aria-hidden="true">
+            <div class="rail-fill" id="rail-fill"></div>
+          </div>
+
+          <div class="station-grid">
+            <article class="station-card completed haptic-target reveal">
+              <div class="station-node"><span>01</span></div>
+              <div class="station-status" data-i18n="journey.items[0].badge">CLEARED ✓</div>
+              <h3 class="station-level" data-i18n="journey.items[0].level">JLPT N4</h3>
+              <p class="station-when" data-i18n="journey.items[0].when">Passed • Foundation Unlocked</p>
+              <p class="station-note" data-i18n="journey.items[0].note">Foundational grammar, essential kanji, and
+                surviving anime without pausing every 4 seconds.</p>
+            </article>
+
+            <article class="station-card active-quest haptic-target reveal">
+              <div class="station-node"><span>02</span></div>
+              <div class="station-status" data-i18n="journey.items[1].badge">IN TRAINING ⚡</div>
+              <h3 class="station-level" data-i18n="journey.items[1].level">JLPT N3</h3>
+              <p class="station-when" data-i18n="journey.items[1].when">Target: 2028</p>
+              <p class="station-note" data-i18n="journey.items[1].note">Everyday conversation, technical reading, and
+                understanding fast-talking konbini cashiers.</p>
+            </article>
+
+            <article class="station-card haptic-target reveal">
+              <div class="station-node"><span>03</span></div>
+              <div class="station-status" data-i18n="journey.items[2].badge">MID-BOSS 🔥</div>
+              <h3 class="station-level" data-i18n="journey.items[2].level">JLPT N2</h3>
+              <p class="station-when" data-i18n="journey.items[2].when">Target: 2029</p>
+              <p class="station-note" data-i18n="journey.items[2].note">Business &amp; academic Japanese — reading lab
+                papers without crying over keigo.</p>
+            </article>
+
+            <article class="station-card haptic-target reveal">
+              <div class="station-node"><span>04</span></div>
+              <div class="station-status" data-i18n="journey.items[3].badge">FINAL FORM 👑</div>
+              <h3 class="station-level" data-i18n="journey.items[3].level">JLPT N1</h3>
+              <p class="station-when" data-i18n="journey.items[3].when">Target: 2029–30</p>
+              <p class="station-note" data-i18n="journey.items[3].note">Graduate-level fluency for Tokyo labs, research
+                defense, and debating ramen toppings in Japanese.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EDUCATION & ACHIEVEMENTS: Academy & Trophy Case -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-marker" data-i18n="education.marker">03 // 学歴・実績</span>
+          <h2 class="section-title" data-i18n="education.heading">Education &amp; Trophies</h2>
+        </div>
+
+        <div class="edu-split">
+          <!-- Left: Academy Cards -->
+          <div class="edu-column">
+            <h3 class="sub-heading" data-i18n="education.academyHeading">Academy Path</h3>
+            <div class="edu-cards">
+              <article class="edu-card manga-panel reveal">
+                <div class="edu-top">
+                  <span class="edu-period" data-i18n="education.items[0].period">2023 – 2025</span>
+                  <span class="edu-badge">ARC 01</span>
+                </div>
+                <h4 data-i18n="education.items[0].school">Higher Secondary / Junior College (Science)</h4>
+                <p data-i18n="education.items[0].detail">Physics, Chemistry &amp; Mathematics track — where calculus
+                  became my daily cardio.</p>
+              </article>
+
+              <article class="edu-card manga-panel current reveal">
+                <div class="edu-top">
+                  <span class="edu-period" data-i18n="education.items[1].period">2025 – Present</span>
+                  <span class="edu-badge active">CURRENT</span>
+                </div>
+                <h4 data-i18n="education.items[1].school">Bachelor of Engineering — CS &amp; Robotics Track</h4>
+                <p data-i18n="education.items[1].detail">1st-year engineering student building foundational systems,
+                  embedded hardware, and algorithms.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Right: Unlockable Achievements -->
+          <div class="trophy-column">
+            <h3 class="sub-heading" data-i18n="education.achievements.heading">Unlocked Trophies</h3>
+            <div class="trophy-list">
+              <div class="trophy-card manga-panel haptic-target reveal" tabindex="0">
+                <div class="trophy-icon" aria-hidden="true">🏆</div>
+                <div>
+                  <span class="trophy-rarity">RARE // ROUND 1</span>
+                  <h4 data-i18n="education.achievements.list[0]">Kosen Scholarship — Cleared First-Round Selection</h4>
+                  <p data-i18n="education.achievements.sub[0]">Advanced past initial screening among competitive
+                    national applicants.</p>
+                </div>
+              </div>
+
+              <div class="trophy-card manga-panel haptic-target reveal" tabindex="0">
+                <div class="trophy-icon" aria-hidden="true">🎌</div>
+                <div>
+                  <span class="trophy-rarity">MILESTONE // LANGUAGE</span>
+                  <h4 data-i18n="education.achievements.list[1]">JLPT N4 Certified &amp; EJU 2025 (400 pts)</h4>
+                  <p data-i18n="education.achievements.sub[1]">Self-disciplined bilingual prep alongside full-time
+                    engineering coursework.</p>
+                </div>
+              </div>
+
+              <div class="trophy-card manga-panel haptic-target reveal" tabindex="0">
+                <div class="trophy-icon" aria-hidden="true">⚙️</div>
+                <div>
+                  <span class="trophy-rarity">BUILDER // LAB</span>
+                  <h4 data-i18n="education.achievements.list[2]">1st-Year Hardware &amp; Code Prototyper</h4>
+                  <p data-i18n="education.achievements.sub[2]">Shipping practical student builds with Python, C++,
+                    Arduino &amp; clean web UIs.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROJECTS: The Lab / Manga Blueprint Cards -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-header">
+            <span class="section-marker" data-i18n="projects.marker">04 // 作品集</span>
+            <h2 class="section-title" data-i18n="projects.heading">The Lab — Projects</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects">
+            <button type="button" class="filter-pill active haptic-target" data-filter="all"
+              data-i18n="projects.filters.all">All</button>
+            <button type="button" class="filter-pill haptic-target" data-filter="robotics"
+              data-i18n="projects.filters.robotics">Robotics</button>
+            <button type="button" class="filter-pill haptic-target" data-filter="software"
+              data-i18n="projects.filters.software">Software</button>
+            <button type="button" class="filter-pill haptic-target" data-filter="ai"
+              data-i18n="projects.filters.ai">AI</button>
+          </div>
+        </div>
+
+        <p class="section-lead reveal" data-i18n="projects.intro">
+          Real builds, zero fluff. From a kid-built flying toy drone to a defence-grade prototype, an AI assistant, and
+          a looksmaxing app — all engineered with pure curiosity.
+        </p>
+
+        <div class="projects-grid">
+          <article class="project-card manga-panel tilt-card reveal" data-category="software ai">
+            <div class="drone-scan" aria-hidden="true"></div>
+            <div class="target-corners" aria-hidden="true">
+              <div class="corner top-left"></div>
+              <div class="corner top-right"></div>
+              <div class="corner bottom-left"></div>
+              <div class="corner bottom-right"></div>
+            </div>
+            <div class="project-top">
+              <span class="file-no">FILE // 01</span>
+              <span class="project-cat">SOFTWARE / AI</span>
+            </div>
+            <h3 data-i18n="projects.cards[0].title">Facenivo — Looksmaxing AI</h3>
+            <p data-i18n="projects.cards[0].desc">AI-powered looksmaxing app that analyzes facial structure and suggests
+              grooming, styling, and self-improvement tracks to level up your appearance.</p>
+            <div class="tech-pills">
+              <span>React Native</span><span>Python</span><span>TensorFlow</span>
+            </div>
+            <button type="button" class="project-inspect haptic-target" data-project="0"
+              data-i18n="projects.cards[0].linkText">Inspect Blueprint →</button>
+          </article>
+
+          <article class="project-card manga-panel tilt-card reveal" data-category="software">
+            <div class="drone-scan" aria-hidden="true"></div>
+            <div class="target-corners" aria-hidden="true">
+              <div class="corner top-left"></div>
+              <div class="corner top-right"></div>
+              <div class="corner bottom-left"></div>
+              <div class="corner bottom-right"></div>
+            </div>
+            <div class="project-top">
+              <span class="file-no">FILE // 02</span>
+              <span class="project-cat">WEB / UI</span>
+            </div>
+            <h3 data-i18n="projects.cards[1].title">Neo-Tokyo Portfolio OS</h3>
+            <p data-i18n="projects.cards[1].desc">This bilingual EN/日本語 portfolio — built with kinetic smooth scroll,
+              tactile micro-haptics, and Neo-Tokyo visual architecture.</p>
+            <div class="tech-pills">
+              <span>HTML5</span><span>CSS3</span><span>Vanilla JS</span><span>Lenis</span>
+            </div>
+            <button type="button" class="project-inspect haptic-target" data-project="1"
+              data-i18n="projects.cards[1].linkText">Inspect Blueprint →</button>
+          </article>
+
+          <article class="project-card manga-panel tilt-card reveal" data-category="robotics">
+            <div class="drone-scan" aria-hidden="true"></div>
+            <div class="target-corners" aria-hidden="true">
+              <div class="corner top-left"></div>
+              <div class="corner top-right"></div>
+              <div class="corner bottom-left"></div>
+              <div class="corner bottom-right"></div>
+            </div>
+            <div class="project-top">
+              <span class="file-no">FILE // 03</span>
+              <span class="project-cat">ROBOTICS</span>
+            </div>
+            <h3 data-i18n="projects.cards[2].title">Toy Drone — First Flight</h3>
+            <p data-i18n="projects.cards[2].desc">A toy drone I built as a kid that actually flies — my first taste of
+              aerospace engineering and the spark that launched my drone journey.</p>
+            <div class="tech-pills">
+              <span>Arduino</span><span>BLDC Motors</span><span>CAD</span>
+            </div>
+            <button type="button" class="project-inspect haptic-target" data-project="2"
+              data-i18n="projects.cards[2].linkText">Inspect Blueprint →</button>
+          </article>
+
+          <article class="project-card manga-panel tilt-card reveal" data-category="robotics">
+            <div class="drone-scan" aria-hidden="true"></div>
+            <div class="target-corners" aria-hidden="true">
+              <div class="corner top-left"></div>
+              <div class="corner top-right"></div>
+              <div class="corner bottom-left"></div>
+              <div class="corner bottom-right"></div>
+            </div>
+            <div class="project-top">
+              <span class="file-no">FILE // 04</span>
+              <span class="project-cat">DEFENCE</span>
+            </div>
+            <h3 data-i18n="projects.cards[3].title">Defence Drone Prototype</h3>
+            <p data-i18n="projects.cards[3].desc">College first-year defence drone prototype — autonomous surveillance
+              and perimeter security drone built for campus R&amp;D lab.</p>
+            <div class="tech-pills">
+              <span>C++</span><span>PID Control</span><span>Arduino</span><span>CAD</span>
+            </div>
+            <button type="button" class="project-inspect haptic-target" data-project="3"
+              data-i18n="projects.cards[3].linkText">Inspect Blueprint →</button>
+          </article>
+
+          <article class="project-card manga-panel tilt-card reveal" data-category="ai">
+            <div class="drone-scan" aria-hidden="true"></div>
+            <div class="target-corners" aria-hidden="true">
+              <div class="corner top-left"></div>
+              <div class="corner top-right"></div>
+              <div class="corner bottom-left"></div>
+              <div class="corner bottom-right"></div>
+            </div>
+            <div class="project-top">
+              <span class="file-no">FILE // 05</span>
+              <span class="project-cat">AI</span>
+            </div>
+            <h3 data-i18n="projects.cards[4].title">Pal — Personal AI Assistant</h3>
+            <p data-i18n="projects.cards[4].desc">Personal AI assistant named Pal — your Jarvis-inspired companion for
+              voice-controlled smart home, robotics telemetry, and daily productivity.</p>
+            <div class="tech-pills">
+              <span>Python</span><span>Whisper</span><span>GPT</span><span>Arduino</span>
+            </div>
+            <button type="button" class="project-inspect haptic-target" data-project="4"
+              data-i18n="projects.cards[4].linkText">Inspect Blueprint →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. OPPORTUNITIES: JRPG Quest Log -->
+    <section class="section" id="opportunities">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-header">
+            <span class="section-marker" data-i18n="opportunities.marker">05 // 応募状況</span>
+            <h2 class="section-title" data-i18n="opportunities.heading">Quest Log — Opportunities</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter quests">
+            <button type="button" class="quest-filter active haptic-target" data-quest="all"
+              data-i18n="opportunities.filters.all">All Quests</button>
+            <button type="button" class="quest-filter haptic-target" data-quest="applied"
+              data-i18n="opportunities.status.applied">Applied</button>
+            <button type="button" class="quest-filter haptic-target" data-quest="planned"
+              data-i18n="opportunities.status.planned">Planned</button>
+          </div>
+        </div>
+
+        <p class="section-lead reveal" data-i18n="opportunities.intro">
+          Scholarships, research internships &amp; Japan exchange programs currently on the radar.
+        </p>
+
+        <div class="quests-grid">
+          <article class="quest-card manga-panel reveal" data-status="applied">
+            <div class="quest-left">
+              <span class="quest-rank">MAIN QUEST // S-RANK</span>
+              <h3 data-i18n="opportunities.items[0].name">Kosen (KOSEN) Scholarship Track</h3>
+              <p class="quest-note" data-i18n="opportunities.items[0].note">Cleared Round 1 selection; phase-2 written
+                exam was a tough boss fight. Leveling up for the next wave.</p>
+            </div>
+            <div class="quest-right">
+              <span class="opp-type" data-i18n="opportunities.items[0].type">Scholarship</span>
+              <span class="status-tag status-applied" data-i18n-status="applied">Applied</span>
+            </div>
+          </article>
+
+          <article class="quest-card manga-panel reveal" data-status="planned">
+            <div class="quest-left">
+              <span class="quest-rank">SIDE QUEST // A-RANK</span>
+              <h3 data-i18n="opportunities.items[1].name">Undergraduate Robotics / AI Research Internship</h3>
+              <p class="quest-note" data-i18n="opportunities.items[1].note">Building portfolio repos, polishing CAD/C++
+                fundamentals, and preparing cold outreach.</p>
+            </div>
+            <div class="quest-right">
+              <span class="opp-type" data-i18n="opportunities.items[1].type">Internship</span>
+              <span class="status-tag status-planned" data-i18n-status="planned">Planned</span>
+            </div>
+          </article>
+
+          <article class="quest-card manga-panel reveal" data-status="planned">
+            <div class="quest-left">
+              <span class="quest-rank">CO-OP QUEST // B-RANK</span>
+              <h3 data-i18n="opportunities.items[2].name">MEXT &amp; Japan Cultural Exchange Programs</h3>
+              <p class="quest-note" data-i18n="opportunities.items[2].note">Mapping eligibility windows and aligning
+                graduate research proposals for Tokyo &amp; Osaka labs.</p>
+            </div>
+            <div class="quest-right">
+              <span class="opp-type" data-i18n="opportunities.items[2].type">Exchange</span>
+              <span class="status-tag status-planned" data-i18n-status="planned">Planned</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GOALS: 2030 Roadmap Pillars -->
+    <section class="section section-alt" id="goals">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-marker" data-i18n="goals.marker">06 // 目標と計画</span>
+          <h2 class="section-title" data-i18n="goals.heading">2030 Roadmap &amp; Study Plan</h2>
+        </div>
+
+        <div class="goals-grid">
+          <article class="goal-box manga-panel reveal">
+            <span class="goal-kanji" aria-hidden="true">研</span>
+            <span class="goal-label" data-i18n="goals.cards[0].label">01 // RESEARCH</span>
+            <h3 data-i18n="goals.cards[0].title">Autonomous Robotics &amp; ML</h3>
+            <p data-i18n="goals.research">Autonomous drones, intelligent control systems, and embedded machine learning
+              that bridges hardware with real-world perception — built to serve both India and Japan.</p>
+          </article>
+
+          <article class="goal-box manga-panel reveal">
+            <span class="goal-kanji" aria-hidden="true">学</span>
+            <span class="goal-label" data-i18n="goals.cards[1].label">02 // TARGET LABS</span>
+            <h3 data-i18n="goals.cards[1].title">Japanese Graduate Schools</h3>
+            <p data-i18n="goals.universities">Targeting leading Japanese engineering universities (Institute of Science
+              Tokyo / UTokyo /
+              Osaka / Tohoku) for an M.Sc. in CS &amp; Robotics.</p>
+          </article>
+
+          <article class="goal-box manga-panel reveal">
+            <span class="goal-kanji" aria-hidden="true">夢</span>
+            <span class="goal-label" data-i18n="goals.cards[2].label">03 // EXECUTION</span>
+            <h3 data-i18n="goals.cards[2].title">N2 → N1 &amp; Research Ships</h3>
+            <p data-i18n="goals.timeline">Consistent JLPT progression (N3 → N2 → N1), strong EJU &amp; undergraduate
+              GPA, real robotics projects, and scholarship readiness.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7.5 INTERACTIVE ANIME ELEMENT: Cyber-Shrine Omikuji (おみくじ) -->
+    <section class="section omikuji-section" id="omikuji">
+      <div class="container">
+        <div class="omikuji-box manga-panel no-hover-tilt reveal">
+          <div class="omikuji-info">
+            <span class="card-tag vermilion" data-i18n="omikuji.tag">SHRINE INTERACTION // おみくじ</span>
+            <h2 data-i18n="omikuji.heading">Pull a Cyber-Shrine Fortune</h2>
+            <p data-i18n="omikuji.desc">Before you leave, test your developer luck. Guaranteed 100% bug-free vibes
+              (legally not binding for production deploys).</p>
+            <div class="omikuji-controls">
+              <button type="button" class="btn btn-vermilion haptic-target" id="draw-omikuji-btn"
+                data-i18n="omikuji.btn">🎋 Shake &amp; Draw Omikuji</button>
+              <button type="button" class="btn btn-ghost haptic-target" id="copy-omikuji-btn"
+                data-i18n="omikuji.copyBtn" hidden>📋 Copy Fortune</button>
+            </div>
+            <p class="omikuji-count" id="omikuji-count" aria-live="polite"></p>
+          </div>
+
+          <div class="omikuji-slip" id="omikuji-slip" data-rank="ready" aria-live="polite">
+            <div class="slip-top-ribbon" aria-hidden="true">⛩️ CYBER SHRINE // 御神籤</div>
+            <div class="slip-header">
+              <span class="slip-jp" id="omikuji-rank-jp">神</span>
+              <span class="slip-en" id="omikuji-rank-en">READY</span>
+            </div>
+            <p class="slip-text" id="omikuji-text" data-i18n="omikuji.initialText">Tap the button to draw your Japanese
+              engineering fortune slip!</p>
+            <div class="slip-footer">
+              <span class="slip-lucky" id="omikuji-lucky"></span>
+              <span class="slip-stamp">RG 神社</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT: Split Action Hub -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-marker" data-i18n="contact.marker">07 // お問い合わせ</span>
+          <h2 class="section-title" data-i18n="contact.heading">Summon Me — Contact</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card manga-panel no-hover-tilt reveal">
+            <p class="contact-lead" data-i18n="contact.message">
+              Open to conversations about study in Japan, robotics collaborations, scholarships, or debating the best
+              anime OP of all time.
+            </p>
+
+            <div class="contact-methods">
+              <div class="contact-row">
+                <span class="c-label" data-i18n="contact.emailLabel">EMAIL</span>
+                <div class="c-value-group">
+                  <a href="mailto:rupakgarude20@gmail.com" id="email-link"
+                    data-i18n="contact.email">rupakgarude20@gmail.com</a>
+                  <button type="button" class="copy-btn haptic-target" id="copy-email-btn"
+                    data-i18n="contact.copyBtn">Copy</button>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <span class="c-label" data-i18n="contact.linkedin">LINKEDIN</span>
+                <a href="https://www.linkedin.com/in/rupak-garude-608b32310" target="_blank" rel="noopener"
+                  class="haptic-target">linkedin.com/in/rupak-garude-608b32310 ↗</a>
+              </div>
+
+              <div class="contact-row">
+                <span class="c-label" data-i18n="contact.github">GITHUB</span>
+                <a href="https://github.com/Upgrade-ui" target="_blank" rel="noopener"
+                  class="haptic-target">github.com/Upgrade-ui ↗</a>
+              </div>
+            </div>
+
+            <div class="cv-buttons">
+              <a href="assets/cv-en.pdf" class="btn btn-primary haptic-target" download
+                data-i18n="contact.downloadCvEn">Download CV (EN)</a>
+              <a href="assets/cv-ja.pdf" class="btn btn-ghost haptic-target" download
+                data-i18n="contact.downloadCvJa">履歴書 (日本語)</a>
+            </div>
+          </div>
+
+          <!-- Quick Ping Interactive Form -->
+          <form class="ping-card manga-panel no-hover-tilt reveal" id="ping-form">
+            <div class="card-tag" data-i18n="contact.pingTag">DIRECT TRANSMISSION // 送信</div>
+            <h3 data-i18n="contact.pingTitle">Send a Quick Signal</h3>
+            <label class="field">
+              <span data-i18n="contact.formNameLabel">Your Name</span>
+              <input type="text" id="ping-name" required placeholder="Tanaka-san / Recruiter / Friend"
+                data-i18n-placeholder="contact.formNamePlaceholder" />
+            </label>
+            <label class="field">
+              <span data-i18n="contact.formMsgLabel">Message</span>
+              <textarea id="ping-msg" rows="3" required placeholder="Let's build robots or talk Japan scholarships..."
+                data-i18n-placeholder="contact.formMsgPlaceholder"></textarea>
+            </label>
+            <button type="submit" class="btn btn-vermilion haptic-target" data-i18n="contact.formSubmit">Send
+              Transmission ⚡</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Project Blueprint Modal -->
+  <div class="modal-backdrop" id="project-modal" data-lenis-prevent hidden aria-hidden="true" role="dialog"
+    aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card manga-panel no-hover-tilt">
+      <button type="button" class="modal-close haptic-target" id="modal-close" aria-label="Close modal">✕</button>
+      <span class="file-no" id="modal-file">FILE // 01</span>
+      <h3 id="modal-title">Project Title</h3>
+      <p id="modal-desc"></p>
+      <div class="modal-specs" id="modal-specs"></div>
+      <div class="modal-actions">
+        <a href="https://github.com/Upgrade-ui" id="modal-repo-link" target="_blank" rel="noopener"
+          class="btn btn-primary haptic-target" data-i18n="projects.modalRepo">View Source / Repo ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="hanko-seal small">印</span>
+        <p data-i18n="footer.credit">© 2026 Rupak Garude. Forged between India &amp; Japan — built with ma (間) &amp;
+          silky smooth scroll.</p>
+      </div>
+      <a href="#home" class="back-top haptic-target" data-i18n="footer.backTop">🚄 Shinkansen to Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Lenis Smooth Scroll CDN (with automatic built-in inertial fallback in app.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
